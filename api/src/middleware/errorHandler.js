@@ -48,6 +48,11 @@ const errorHandler = (err, req, res, next) => {
     message = err.message;
   }
 
+  if (statusCode === 401) {
+    code = err.code || 'UNAUTHORIZED';
+    message = err.message || 'Autenticación requerida';
+  }
+
   if (statusCode === 404) {
     code = 'NOT_FOUND';
     message = err.message || 'Recurso no encontrado';
